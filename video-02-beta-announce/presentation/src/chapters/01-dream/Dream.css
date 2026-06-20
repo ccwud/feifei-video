@@ -1,0 +1,174 @@
+/* ─── Chapter: Dream ──────────────────────────────────────── */
+/* bold-signal theme — light touch overlay so video shines     */
+/* prefix: dr-                                                  */
+
+.dr-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.dr-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ─── light overlays ─── */
+.dr-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 12, 12, 0.18) 0%,
+    rgba(12, 12, 12, 0.08) 40%,
+    rgba(12, 12, 12, 0.35) 100%
+  );
+}
+
+.dr-overlay--warm {
+  background: linear-gradient(
+    180deg,
+    rgba(12, 12, 12, 0.15) 0%,
+    rgba(255, 87, 34, 0.04) 40%,
+    rgba(12, 12, 12, 0.30) 100%
+  );
+}
+
+.dr-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 120px;
+}
+
+/* ─── kicker ─── */
+.dr-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.dr-kicker-line {
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.dr-kicker-text {
+  color: var(--text-mute);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* ─── step 0 ─── */
+.dr-hero-wrap {
+  margin-bottom: 16px;
+}
+
+.dr-hero-line {
+  font-size: 72px;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.2;
+  margin: 0 0 12px 0;
+  font-family: var(--font-display-cn);
+  text-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.9),
+    0 0 60px rgba(0, 0, 0, 0.5);
+}
+
+.dr-sub-line {
+  font-size: 52px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  margin: 0;
+  font-family: var(--font-display-cn);
+  text-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.85),
+    0 0 40px rgba(0, 0, 0, 0.4);
+}
+
+.dr-hint {
+  font-size: 28px;
+  color: var(--text-2);
+  margin: 12px 0 0 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+}
+
+/* ─── step 1: memory ─── */
+.dr-memory-line {
+  font-size: 44px;
+  color: #ffffff;
+  font-weight: 700;
+  margin: 0 0 32px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+}
+
+.dr-group-wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+  /* no bg card — pure text on video */
+}
+
+.dr-number-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.dr-number {
+  font-size: 100px;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+}
+
+.dr-number-label {
+  font-size: 34px;
+  color: #ffffff;
+  font-family: var(--font-display-cn);
+  font-weight: 700;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+}
+
+.dr-divider {
+  width: 2px;
+  height: 56px;
+}
+
+.dr-group-text {
+  font-size: 36px;
+  color: #ffffff;
+  font-weight: 600;
+  margin: 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+}
+
+.dr-footnote {
+  font-size: 22px;
+  color: var(--text-2);
+  margin: 0;
+  font-family: var(--font-body);
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}

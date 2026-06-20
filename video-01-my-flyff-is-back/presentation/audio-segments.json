@@ -1,0 +1,44 @@
+[
+  {
+    "chapter": "hook",
+    "step": 1,
+    "text": "哎！还记得飞飞吗？骑扫把，踩滑板。",
+    "audio": "hook/1.mp3"
+  },
+  {
+    "chapter": "hook",
+    "step": 2,
+    "text": "20 年了，它回来啦。",
+    "audio": "hook/2.mp3"
+  },
+  {
+    "chapter": "memory",
+    "step": 1,
+    "text": "帕里的风。走过的每个地方，都还在呢。",
+    "audio": "memory/1.mp3"
+  },
+  {
+    "chapter": "memory",
+    "step": 2,
+    "text": "通宵升级的日子。一起做任务的时光。那时候，是真的快乐啊。",
+    "audio": "memory/2.mp3"
+  },
+  {
+    "chapter": "waiting",
+    "step": 1,
+    "text": "好多老玩家一直在等。这份喜欢，藏了 20 年。",
+    "audio": "waiting/1.mp3"
+  },
+  {
+    "chapter": "waiting",
+    "step": 2,
+    "text": "现在飞飞真的回来了。网页就能玩，随时上去看看。",
+    "audio": "waiting/2.mp3"
+  },
+  {
+    "chapter": "cta",
+    "step": 1,
+    "text": "6 月 15 二测。6 月 26 公测。走啊，一起去看看。评论区聊聊，你最想念飞飞的什么？",
+    "audio": "cta/1.mp3"
+  }
+]

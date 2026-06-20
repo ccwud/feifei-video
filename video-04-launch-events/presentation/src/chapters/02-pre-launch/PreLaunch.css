@@ -1,0 +1,411 @@
+/* ─── Pre-Launch Chapter - Game Video 85% Layout ─── */
+.pl-stage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.pl-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Light touch overlay — 85% game画面 visible */
+.pl-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(12, 12, 12, 0.25) 0%,
+    rgba(12, 12, 12, 0.15) 50%,
+    rgba(12, 12, 12, 0.30) 100%
+  );
+  pointer-events: none;
+}
+
+.pl-step {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 20px 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pl-step-center {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ─── Badge ─── */
+.pl-badge {
+  display: inline-flex;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-display-cn);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  animation: pl-fade-in 0.3s ease-out both;
+  z-index: 3;
+  margin-bottom: 12px;
+}
+
+/* ─── Step 0: 预约 — compact images + text ─── */
+.pl-split {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.pl-img-wrap {
+  flex: 0 1 auto;
+  width: 34%;
+  max-height: 80%;
+  display: flex;
+  align-items: center;
+  animation: pl-slide-in 0.5s ease-out 0.1s both;
+}
+
+.pl-img-full {
+  width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.pl-text-col {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 4px;
+  animation: pl-slide-in 0.5s ease-out 0.25s both;
+}
+
+.pl-line {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.pl-line-accent {
+  color: var(--accent);
+  font-size: 46px;
+  font-weight: 900;
+}
+
+.pl-line-sub {
+  font-size: 22px;
+  color: var(--text-2);
+}
+
+/* ─── Step 1: 莱斯庭院 ─── */
+.pl-server-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  justify-content: center;
+  min-height: 0;
+}
+
+.pl-server-img-wrap {
+  flex: 0 1 auto;
+  width: 45%;
+  max-height: 80%;
+  display: flex;
+  align-items: center;
+  animation: pl-slide-in 0.5s ease-out 0.1s both;
+}
+
+.pl-img-server {
+  width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.pl-server-info {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pl-server {
+  font-family: var(--font-display-cn);
+  font-size: 84px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1.1;
+  text-shadow: 0 0 60px var(--accent-glow), 0 4px 20px rgba(0, 0, 0, 0.5);
+  letter-spacing: 0.08em;
+}
+
+.pl-exp-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 28px;
+  border-radius: 10px;
+  background: rgba(255, 87, 34, 0.12);
+  border: 1.5px solid var(--accent);
+  animation: pl-scale-in 0.5s ease-out 0.3s both;
+}
+
+.pl-exp-star {
+  font-size: 26px;
+  color: var(--accent);
+  animation: pl-star-spin 3s linear infinite;
+}
+
+@keyframes pl-star-spin {
+  0%   { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.2); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.pl-exp-text {
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.pl-exp-sub {
+  font-family: var(--font-display-cn);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.pl-vote-note {
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  color: var(--text-mute);
+  animation: pl-fade-in 0.5s ease-out 0.5s both;
+}
+
+/* ─── Step 2: 空之邀约 ─── */
+.pl-lottery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.pl-lottery-tickets {
+  display: flex;
+  gap: 12px;
+  animation: pl-fade-in 0.4s ease-out 0.1s both;
+}
+
+.pl-ticket {
+  opacity: 0;
+  animation: pl-ticket-in 0.4s ease-out forwards;
+}
+
+.pl-ticket-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(255, 87, 34, 0.08);
+  border: 1px solid rgba(255, 87, 34, 0.25);
+  min-width: 56px;
+}
+
+.pl-ticket-val {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.pl-ticket-unit {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-mute);
+}
+
+@keyframes pl-ticket-in {
+  0%   { opacity: 0; transform: translateY(-20px) rotate(-10deg); }
+  100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+.pl-lottery-info {
+  display: flex;
+  gap: 16px;
+  animation: pl-fade-in 0.5s ease-out 0.6s both;
+}
+
+.pl-lottery-item {
+  padding: 6px 16px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--rule);
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+.pl-guarantee {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 10px;
+  background: rgba(255, 87, 34, 0.1);
+  border: 1.5px solid var(--accent);
+  animation: pl-scale-in 0.5s ease-out 0.8s both;
+}
+
+.pl-guarantee-num {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.pl-guarantee-text {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ─── Step 3: 组队 ─── */
+.pl-team-layout {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  justify-content: center;
+  min-height: 0;
+}
+
+.pl-img-team {
+  flex: 0 1 auto;
+  width: 42%;
+  max-height: 80%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  animation: pl-slide-in 0.5s ease-out 0.1s both;
+}
+
+.pl-team-meta {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.pl-team-people {
+  display: flex;
+  gap: 28px;
+}
+
+.pl-tier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: pl-tier-in 0.5s ease-out forwards;
+}
+
+.pl-tier-dots {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 120px;
+}
+
+.pl-person {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  animation: pl-person-in 0.35s ease-out forwards;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+@keyframes pl-person-in {
+  0%   { opacity: 0; transform: scale(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.pl-tier-label {
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+@keyframes pl-tier-in {
+  0%   { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.pl-team-rewards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  animation: pl-fade-in 0.5s ease-out 0.9s both;
+}
+
+.pl-team-reward {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--accent);
+  text-shadow: 0 0 24px var(--accent-glow);
+}
+
+.pl-team-reward-sub {
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  color: var(--text-2);
+}
+
+/* ─── Animations ─── */
+@keyframes pl-slide-in {
+  0%   { opacity: 0; transform: translateX(-24px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pl-scale-in {
+  0%   { opacity: 0; transform: scale(0.75); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pl-fade-in {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}

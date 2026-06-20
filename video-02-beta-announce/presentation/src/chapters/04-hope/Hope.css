@@ -1,0 +1,231 @@
+/* ─── Chapter: Hope ───────────────────────────────────────── */
+/* bold-signal theme — light touch overlay so video shines     */
+/* prefix: ho-                                                  */
+
+.ho-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ho-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ho-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 12, 12, 0.15) 0%,
+    rgba(12, 12, 12, 0.06) 40%,
+    rgba(12, 12, 12, 0.32) 100%
+  );
+}
+
+.ho-overlay--darker {
+  background: linear-gradient(
+    180deg,
+    rgba(12, 12, 12, 0.20) 0%,
+    rgba(12, 12, 12, 0.10) 40%,
+    rgba(12, 12, 12, 0.38) 100%
+  );
+}
+
+.ho-overlay--bright {
+  background: linear-gradient(
+    180deg,
+    rgba(12, 12, 12, 0.12) 0%,
+    rgba(255, 87, 34, 0.03) 40%,
+    rgba(12, 12, 12, 0.28) 100%
+  );
+}
+
+.ho-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 120px;
+}
+
+/* ─── step 0: invitation ─── */
+.ho-news {
+  font-size: 38px;
+  color: #ffffff;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+}
+
+.ho-action {
+  font-size: 32px;
+  color: var(--text-2);
+  font-weight: 500;
+  margin: 0 0 8px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+}
+
+.ho-friends {
+  font-size: 32px;
+  color: var(--text-2);
+  font-weight: 500;
+  margin: 0 0 24px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+}
+
+/* accent text — no solid card */
+.ho-invite-box {
+  /* no bg card */
+}
+
+.ho-invite {
+  font-size: 64px;
+  color: var(--accent);
+  font-weight: 900;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+}
+
+/* ─── step 1: fear ─── */
+.ho-fear-lead {
+  font-size: 56px;
+  color: #ffffff;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+}
+
+.ho-fear-what {
+  font-size: 30px;
+  color: var(--text-mute);
+  font-weight: 500;
+  margin: 0 0 16px 0;
+  font-family: var(--font-body);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.ho-fear-list {
+  margin-bottom: 12px;
+}
+
+.ho-fear-item {
+  font-size: 36px;
+  color: #ffffff;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  font-family: var(--font-display-cn);
+  /* no bg card */
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+}
+
+.ho-divider {
+  width: 80px;
+  margin: 12px auto;
+}
+
+.ho-work-alone {
+  font-size: 24px;
+  color: var(--text-2);
+  font-weight: 500;
+  margin: 0 0 6px 0;
+  font-family: var(--font-body);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.ho-but-game {
+  font-size: 36px;
+  color: #ffffff;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+}
+
+.ho-truth {
+  font-size: 28px;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0;
+  font-family: var(--font-body);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+}
+
+/* ─── step 2: call to action ─── */
+.ho-date-block {
+  /* no bg card */
+}
+
+.ho-date-label {
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.ho-date {
+  font-size: 80px;
+  color: #ffffff;
+  font-weight: 900;
+  margin: 0 0 4px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+}
+
+.ho-date-sub {
+  font-size: 22px;
+  color: var(--text-2);
+  font-weight: 500;
+  margin: 0;
+  font-family: var(--font-body);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.ho-spacer {
+  height: 20px;
+}
+
+.ho-need {
+  font-size: 38px;
+  color: #ffffff;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+}
+
+.ho-question {
+  font-size: 32px;
+  color: var(--text-2);
+  font-weight: 600;
+  margin: 0 0 20px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* accent CTA — no solid card */
+.ho-cta-box {
+  /* no bg card */
+}
+
+.ho-cta {
+  font-size: 48px;
+  color: var(--accent);
+  font-weight: 900;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+}

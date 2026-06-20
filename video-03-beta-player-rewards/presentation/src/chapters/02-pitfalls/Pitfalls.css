@@ -1,0 +1,389 @@
+/* ────────────────────────────────────────────────────────────
+ * pitfalls · CSS prefix .pt-
+ *
+ * bold-signal theme: dark + orange accent + punchy reveals.
+ * Full-screen game video background + CSS overlay layers.
+ * ──────────────────────────────────────────────────────────── */
+
+/* ─── Root scene + video background ─── */
+.pt-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--shell);
+}
+
+.pt-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.pt-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg,
+      rgba(12, 12, 12, 0.55) 0%,
+      rgba(12, 12, 12, 0.45) 40%,
+      rgba(12, 12, 12, 0.65) 100%
+    );
+}
+
+/* ─── Shared ─── */
+.pt-step-root {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pt-kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.pt-section-head {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+/* ────────────────────────────────────────────────────────────
+ * Step 5 — Best Strategy
+ * ──────────────────────────────────────────────────────────── */
+.pt-step5-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.pt-step5-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fade-in var(--dur-base) var(--ease-quart) both;
+}
+
+/* Date range */
+.pt-date-range {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  animation: rise-in 640ms var(--ease-quart) both;
+  animation-delay: 200ms;
+}
+
+.pt-date-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 44px;
+  background: var(--surface-2);
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+}
+
+.pt-date-num {
+  font-size: 72px;
+  color: var(--accent);
+}
+
+.pt-date-label {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text-mute);
+  letter-spacing: 0.08em;
+}
+
+.pt-date-arrow {
+  display: flex;
+  align-items: center;
+}
+
+.pt-date-arrow svg line {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: pt-dash-draw 600ms var(--ease-expo) forwards;
+  animation-delay: 600ms;
+}
+
+.pt-date-arrow svg polyline {
+  opacity: 0;
+  animation: fade-in 300ms var(--ease-quart) forwards;
+  animation-delay: 1000ms;
+}
+
+@keyframes pt-dash-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Check group */
+.pt-check-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: rise-in 560ms var(--ease-quart) both;
+  animation-delay: 400ms;
+}
+
+.pt-check-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  color: var(--text);
+  font-weight: 500;
+  opacity: 0;
+  animation: pt-check-pop 420ms var(--ease-overshoot) both;
+  animation-delay: var(--pt-chk-delay, 0ms);
+}
+
+@keyframes pt-check-pop {
+  0% {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.pt-check-icon {
+  flex-shrink: 0;
+}
+
+/* Quip */
+.pt-step5-quip {
+  margin: 0;
+  margin-top: 8px;
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  animation: fade-in var(--dur-slow) var(--ease-quart) both;
+  animation-delay: 900ms;
+}
+
+/* ────────────────────────────────────────────────────────────
+ * Step 6 — Three Pitfalls
+ * ──────────────────────────────────────────────────────────── */
+.pt-step6-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  width: 1300px;
+}
+
+.pt-step6-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fade-in var(--dur-base) var(--ease-quart) both;
+}
+
+.pt-warn-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pt-warn-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 16px var(--accent-glow);
+}
+
+/* Pitfall cards list */
+.pt-pitfall-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pt-pitfall-card {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 28px 36px;
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  opacity: 0;
+  animation: pt-pf-slide 500ms var(--ease-quart) both;
+  animation-delay: var(--pt-pf-delay, 0ms);
+}
+
+@keyframes pt-pf-slide {
+  0% {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Pitfall number */
+.pt-pf-num {
+  font-size: 48px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.pt-pf-divider {
+  width: 2px;
+  height: 44px;
+  background: var(--rule);
+  flex-shrink: 0;
+}
+
+.pt-pf-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pt-pf-title {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+.pt-pf-detail {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-mute);
+  font-weight: 500;
+}
+
+/* ────────────────────────────────────────────────────────────
+ * Step 7 — CTA
+ * ──────────────────────────────────────────────────────────── */
+.pt-step7-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+/* Main question */
+.pt-cta-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: bs-hero-land 680ms var(--ease-expo) both;
+  animation-delay: 100ms;
+}
+
+/* Reuse bs-hero-land from chapter 1 or define here */
+@keyframes bs-hero-land {
+  0% {
+    opacity: 0;
+    transform: scale(1.25);
+    filter: blur(8px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+.pt-cta-question {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  color: var(--text-2);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.pt-cta-big {
+  font-family: var(--font-display-cn);
+  font-size: 80px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-shadow:
+    0 0 60px var(--accent-glow),
+    0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Comment section */
+.pt-cta-comment {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--text);
+  animation: scale-in 500ms var(--ease-overshoot) both;
+  animation-delay: 500ms;
+}
+
+.pt-cta-icon {
+  flex-shrink: 0;
+}
+
+/* Follow prompt */
+.pt-cta-follow {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-2);
+  font-weight: 500;
+  animation: fade-in var(--dur-slow) var(--ease-quart) both;
+  animation-delay: 800ms;
+}
+
+/* Hashtags */
+.pt-tags {
+  display: flex;
+  gap: 20px;
+  margin-top: 12px;
+  animation: fade-in var(--dur-slow) var(--ease-quart) both;
+  animation-delay: 1000ms;
+}
+
+.pt-tag {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-mute);
+  letter-spacing: 0.02em;
+  padding: 8px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}

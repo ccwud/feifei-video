@@ -1,0 +1,153 @@
+/* ─────────────────────────────────────────────────────────────────
+ * Hook chapter — kraft-paper theme
+ *   Warm kraft beige + deep brown + copper-rust accent.
+ *   Full-screen video background as per project spec (≥70% game footage).
+ * ───────────────────────────────────────────────────────────────── */
+
+/* ── step 0 & 1 shared ── */
+.hk-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  color: var(--text);
+}
+
+/* 全屏视频背景 */
+.hk-bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* 半透明遮罩 — 让文字可读 */
+.hk-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(42, 30, 19, 0.55) 0%,
+    rgba(42, 30, 19, 0.35) 55%,
+    rgba(42, 30, 19, 0.55) 100%
+  );
+  z-index: 1;
+}
+.hk-overlay--darker {
+  background: linear-gradient(
+    135deg,
+    rgba(42, 30, 19, 0.65) 0%,
+    rgba(42, 30, 19, 0.40) 60%,
+    rgba(42, 30, 19, 0.60) 100%
+  );
+}
+
+/* 内容层 — 在视频上方 */
+.hk-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ── step 0: hook ── */
+
+/* kicker */
+.hk-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 48px;
+  animation: fade-in var(--dur-base) var(--ease-quart) 200ms backwards;
+}
+.hk-kicker-line {
+  width: 48px;
+  height: 2px;
+  background: var(--accent);
+}
+.hk-kicker-text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* hero 文字区 */
+.hk-hero-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.hk-hero-line {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 112px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+.hk-sub-line {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.30);
+}
+
+/* ── step 1: 20 年 ── */
+.hk-years-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 48px;
+}
+.hk-number-row {
+  text-align: center;
+}
+.hk-number {
+  font-size: 220px;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: #fff;
+  text-shadow: 0 4px 48px rgba(0, 0, 0, 0.40);
+  /* Override hero-num font to use the display Chinese serif for CJK context */
+  font-family: var(--font-display-cn);
+}
+.hk-years-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+/* tagline — 底部 */
+.hk-tagline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+  opacity: 0;
+  animation: fade-in var(--dur-slow) var(--ease-quart) 900ms forwards;
+}
+.hk-tagline-text {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.18em;
+}

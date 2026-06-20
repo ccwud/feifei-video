@@ -1,0 +1,212 @@
+/* ─── Hook Chapter ─── */
+.hk-stage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fullscreen game video background */
+.hk-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Light overlay — game video stays 85% visible */
+.hk-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(12, 12, 12, 0.25) 0%,
+    rgba(12, 12, 12, 0.15) 50%,
+    rgba(12, 12, 12, 0.30) 100%
+  );
+  pointer-events: none;
+}
+
+/* ─── Step 0: 活动太多了 ─── */
+
+.hk-step0 {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Flying activity cards */
+.hk-cards-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hk-card-wrapper {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.hk-card {
+  padding: 10px 22px;
+  border-radius: 6px;
+  background: rgba(255, 87, 34, 0.2);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  opacity: 0;
+  animation: hk-card-in 0.5s ease-out forwards, hk-card-out 0.6s ease-in 2.4s forwards;
+}
+
+@keyframes hk-card-in {
+  0%   { opacity: 0; transform: scale(0.6); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes hk-card-out {
+  0%   { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.8) translateY(-20px); }
+}
+
+.hk-title {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  animation: hk-title-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+}
+
+.hk-title-em {
+  font-family: var(--font-display-cn);
+  font-size: 100px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 60px rgba(255, 87, 34, 0.5);
+}
+
+.hk-title-rest {
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes hk-title-in {
+  0%   { opacity: 0; transform: scale(0.85) translateY(20px); filter: blur(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+
+/* ─── Step 1: 别慌，一个个说清楚 ─── */
+
+.hk-step1 {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+.hk-sub {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  animation: hk-sub-in 0.5s ease-out both;
+}
+
+.hk-sub-em {
+  font-family: var(--font-display-cn);
+  font-size: 84px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+  text-shadow: 0 0 40px rgba(255, 87, 34, 0.5);
+}
+
+.hk-sub-rest {
+  font-family: var(--font-display-cn);
+  font-size: 50px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes hk-sub-in {
+  0%   { opacity: 0; transform: translateY(-30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.hk-hero-area {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  animation: hk-hero-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.hk-hero-num {
+  font-size: 180px;
+  line-height: 1;
+}
+
+.hk-hero-label {
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 700;
+  color: var(--text-2);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes hk-hero-in {
+  0%   { opacity: 0; transform: scale(0.5) translateY(30px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* 11 dots lighting up */
+.hk-dots {
+  display: flex;
+  gap: 14px;
+  animation: hk-dots-in 0.5s ease-out 0.4s both;
+}
+
+.hk-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(245, 245, 245, 0.25);
+  animation: hk-dot-glow 0.5s ease-out both;
+}
+
+@keyframes hk-dots-in {
+  0%   { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hk-dot-glow {
+  0%   { background: rgba(245, 245, 245, 0.25); transform: scale(0.8); }
+  60%  { background: var(--accent); transform: scale(1.2); box-shadow: 0 0 20px rgba(255, 87, 34, 0.5); }
+  100% { background: var(--accent); transform: scale(1); box-shadow: 0 0 10px rgba(255, 87, 34, 0.5); }
+}

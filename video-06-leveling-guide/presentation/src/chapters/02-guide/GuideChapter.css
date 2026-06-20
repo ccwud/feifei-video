@@ -1,0 +1,379 @@
+/* Chapter 2: Guide — prefix .gd- */
+
+.gd-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.gd-step {
+  position: absolute;
+  inset: 0;
+}
+
+/* Full-screen background video */
+.gd-bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 106%;
+  height: 106%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+}
+
+/* ── Overlay variants ── */
+.gd-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.25) 60%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+  z-index: 1;
+}
+
+.gd-overlay-heavy {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.gd-overlay-mid {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.2) 40%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+}
+
+.gd-overlay-light {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+}
+
+.gd-overlay-triumph {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(20, 184, 166, 0.15) 0%,
+    rgba(0, 0, 0, 0.5) 70%
+  );
+}
+
+/* ── Content container ── */
+.gd-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 100px 100px;
+}
+
+/* ── Typography ── */
+.gd-kicker {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 20px 0;
+}
+
+.gd-big-text {
+  font-family: var(--font-display-cn);
+  font-size: 100px;
+  font-weight: 900;
+  line-height: 1.08;
+  color: #ffffff;
+  margin: 0 0 24px 0;
+  letter-spacing: -0.03em;
+}
+
+.gd-accent {
+  color: var(--accent);
+}
+
+.gd-body-text {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 16px 0 0 0;
+  line-height: 1.5;
+}
+
+.gd-tip {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 24px 0 0 0;
+}
+
+.gd-highlight {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 16px 0 0 0;
+}
+
+/* ── Layouts ── */
+.gd-items-layout {
+  justify-content: center;
+  align-items: center;
+  padding: 0 60px;
+  gap: 0;
+}
+
+.gd-route-intro {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.gd-route-target {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.gd-beetle-layout {
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding-left: 120px;
+  padding-bottom: 140px;
+}
+
+.gd-grind-layout {
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding-left: 120px;
+  padding-bottom: 120px;
+}
+
+.gd-triumph-layout {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.gd-cta-layout {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+/* ── Item cards (Step 0) — 2+1 grid layout ── */
+.gd-item-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  align-items: center;
+}
+
+.gd-item-row {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  justify-content: center;
+}
+
+.gd-row-top .gd-item-card {
+  flex: 1;
+  max-width: 750px;
+}
+
+.gd-item-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 18px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+}
+
+.gd-card-wide {
+  max-width: 960px;
+}
+
+.gd-item-img {
+  width: 100%;
+  max-width: 680px;
+  max-height: 500px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.gd-img-wide {
+  max-width: 920px;
+  max-height: 420px;
+}
+
+.gd-item-label {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* ── Book badge (Step 2) ── */
+.gd-book-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 32px;
+  background: rgba(20, 184, 166, 0.15);
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 20px;
+}
+
+.gd-book-icon {
+  font-size: 32px;
+}
+
+/* ── EXP highlight (Step 3) ── */
+.gd-exp-highlight {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.gd-exp-label {
+  font-family: var(--font-display-cn);
+  font-size: 80px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.gd-exp-arrow {
+  font-family: var(--font-display-en);
+  font-size: 60px;
+  font-weight: 900;
+  color: var(--accent);
+  animation: gdPulse 800ms ease-in-out infinite alternate;
+}
+
+@keyframes gdPulse {
+  from { opacity: 0.5; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(-4px); }
+}
+
+/* ── Job badge (Step 4) ── */
+.gd-job-badge {
+  display: inline-block;
+  padding: 24px 64px;
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(20, 184, 166, 0.05));
+  border: 2px solid var(--accent);
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  margin: 24px 0 16px;
+}
+
+/* ── Clip stack (Step 1 — two-phase reveal) ── */
+.gd-clip-stack {
+  position: absolute;
+  inset: 0;
+}
+
+.gd-clip-fade-in {
+  animation: gdClipReveal 600ms var(--ease-quart) both;
+}
+
+.gd-delay-long {
+  animation-delay: 1200ms;
+}
+
+@keyframes gdClipReveal {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── CTA (Step 5) ── */
+.gd-cta-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #1a1a1a 0%, #0a0a0a 100%);
+  z-index: 0;
+}
+
+.gd-map-img {
+  max-width: 1500px;
+  max-height: 780px;
+  object-fit: contain;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  margin: 16px 0;
+}
+
+.gd-cta-title {
+  font-family: var(--font-display-cn);
+  font-size: 88px;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 20px 0 0 0;
+  letter-spacing: -0.02em;
+}
+
+.gd-cta-sub {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 12px 0 0 0;
+}
+
+/* ── Animations ── */
+.gd-fade-up {
+  animation: gdFadeUp 800ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+@keyframes gdFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gd-scale-in {
+  animation: gdScaleIn 600ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes gdScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.gd-delay-1 { animation-delay: 150ms; }
+.gd-delay-2 { animation-delay: 300ms; }
+.gd-delay-3 { animation-delay: 450ms; }
+.gd-delay-4 { animation-delay: 600ms; }

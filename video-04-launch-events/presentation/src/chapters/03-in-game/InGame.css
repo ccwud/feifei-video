@@ -1,0 +1,479 @@
+/* ─── In-Game Chapter — Game Video 85% Layout ─── */
+.ig-stage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.ig-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Light touch overlay — 85% game画面 visible */
+.ig-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(12, 12, 12, 0.25) 0%,
+    rgba(12, 12, 12, 0.15) 50%,
+    rgba(12, 12, 12, 0.30) 100%
+  );
+  pointer-events: none;
+}
+
+.ig-step {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 20px 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ig-step-center {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ─── Badge ─── */
+.ig-badge {
+  display: inline-flex;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-display-cn);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  animation: ig-fade-in 0.3s ease-out both;
+  z-index: 3;
+  margin-bottom: 12px;
+}
+
+/* ─── Step 0: 天空中的星星 ─── */
+.ig-split {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.ig-img-wrap {
+  flex: 0 1 auto;
+  width: 50%;
+  max-height: 80%;
+  display: flex;
+  align-items: center;
+  animation: ig-slide-in 0.5s ease-out 0.1s both;
+}
+
+.ig-img-full {
+  width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.ig-star-info {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding-left: 4px;
+}
+
+.ig-date {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  animation: ig-fade-in 0.4s ease-out 0.2s both;
+}
+
+.ig-date-num {
+  color: var(--accent);
+  font-weight: 900;
+}
+
+/* Star comparison */
+.ig-star-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: ig-fade-in 0.5s ease-out 0.35s both;
+}
+
+.ig-star-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 28px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ig-star-dot {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: ig-star-pulse 2s ease-in-out infinite;
+}
+
+.ig-star-dot-yellow {
+  background: radial-gradient(circle at 35% 35%, #fff4a0, #f5a623);
+  box-shadow: 0 0 24px rgba(245, 166, 35, 0.6);
+}
+
+.ig-star-dot-red {
+  background: radial-gradient(circle at 35% 35%, #ffa0a0, #e53935);
+  box-shadow: 0 0 24px rgba(229, 57, 53, 0.6);
+  animation-delay: 0.5s;
+}
+
+@keyframes ig-star-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.85; }
+}
+
+.ig-star-name {
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--text);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  min-width: 80px;
+}
+
+.ig-star-val {
+  font-family: var(--font-mono);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-left: auto;
+}
+
+.ig-star-unit {
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--text-2);
+}
+
+/* Bottom conveyor */
+.ig-conveyor {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 28px;
+  border-radius: 10px;
+  background: rgba(255, 87, 34, 0.1);
+  border: 1.5px solid var(--accent);
+  animation: ig-scale-in 0.5s ease-out 0.6s both;
+  align-self: stretch;
+  justify-content: center;
+}
+
+.ig-conveyor-arrow {
+  font-family: var(--font-mono);
+  font-size: 38px;
+  color: var(--accent);
+  animation: ig-arrow-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes ig-arrow-pulse {
+  0%, 100% { opacity: 0.4; transform: translateX(0); }
+  50% { opacity: 1; transform: translateX(4px); }
+}
+
+.ig-conveyor-text {
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 700;
+  color: var(--accent);
+  text-shadow: 0 0 20px var(--accent-glow);
+}
+
+.ig-conveyor-sub {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  color: var(--text);
+}
+
+/* ─── Step 1: 通行证 ─── */
+.ig-pass-layout {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.ig-img-pass-wrap {
+  flex: 0 1 auto;
+  width: 50%;
+  max-height: 80%;
+  display: flex;
+  align-items: center;
+  animation: ig-slide-in 0.5s ease-out 0.1s both;
+}
+
+.ig-pass-cards {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 20px;
+  animation: ig-fade-in 0.5s ease-out 0.25s both;
+}
+
+.ig-pass-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 32px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  min-width: 240px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ig-pass-card-accent {
+  border-color: var(--accent);
+  background: rgba(255, 87, 34, 0.08);
+}
+
+.ig-pass-type {
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+.ig-pass-badge-free {
+  display: inline-flex;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(76, 175, 80, 0.2);
+  border: 1px solid rgba(76, 175, 80, 0.4);
+  color: #66bb6a;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.ig-pass-date {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-2);
+}
+
+.ig-pass-desc {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.ig-pass-divider {
+  width: 60%;
+  height: 1px;
+  background: var(--rule);
+  margin: 4px 0;
+}
+
+/* Level progress bar */
+.ig-pass-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.ig-pass-bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.ig-pass-bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--accent), #ff8a50);
+  animation: ig-bar-grow 1s ease-out 0.5s both;
+  transform-origin: left;
+}
+
+@keyframes ig-bar-grow {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(0.65); }
+}
+
+.ig-pass-bar-fill-full {
+  animation-delay: 0.7s;
+  animation-name: ig-bar-grow-full;
+}
+
+@keyframes ig-bar-grow-full {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(0.9); }
+}
+
+.ig-pass-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-mute);
+}
+
+.ig-pass-reward-line {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  color: var(--accent);
+  font-weight: 600;
+  text-shadow: 0 0 16px var(--accent-glow);
+  animation: ig-fade-in 0.4s ease-out 0.9s both;
+}
+
+/* ─── Step 2: 日常挂机 / 登录 / 等级 ─── */
+.ig-daily-layout {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.ig-daily-cards {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: ig-fade-in 0.5s ease-out 0.15s both;
+  min-width: 380px;
+}
+
+.ig-daily-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 32px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  animation: ig-daily-in 0.4s ease-out forwards;
+}
+
+.ig-daily-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.ig-daily-icon-timer {
+  background: linear-gradient(135deg, #ff5722, #ff8a50);
+}
+
+.ig-daily-icon-cal {
+  background: linear-gradient(135deg, #2196f3, #64b5f6);
+}
+
+.ig-daily-icon-level {
+  background: linear-gradient(135deg, #4caf50, #81c784);
+}
+
+.ig-daily-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ig-daily-label {
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--text);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.ig-daily-detail {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-mute);
+}
+
+.ig-daily-tags {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.ig-daily-tag {
+  padding: 4px 14px;
+  border-radius: 4px;
+  background: rgba(255, 87, 34, 0.1);
+  border: 1px solid rgba(255, 87, 34, 0.2);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+@keyframes ig-daily-in {
+  0%   { opacity: 0; transform: translateX(-20px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* ─── Animations ─── */
+@keyframes ig-slide-in {
+  0%   { opacity: 0; transform: translateX(-24px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ig-scale-in {
+  0%   { opacity: 0; transform: scale(0.75); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ig-fade-in {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}

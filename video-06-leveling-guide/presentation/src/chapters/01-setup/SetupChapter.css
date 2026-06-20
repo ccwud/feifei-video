@@ -1,0 +1,261 @@
+/* Chapter 1: Setup — prefix .st- */
+
+.st-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Full-screen background video */
+.st-bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 106%;
+  height: 106%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+}
+
+/* Dark overlay for text readability on game footage */
+.st-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.65) 0%,
+    rgba(0, 0, 0, 0.35) 50%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+  z-index: 1;
+}
+
+/* Content container */
+.st-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 120px 140px;
+}
+
+/* ── Layout variants ── */
+.st-hero {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.st-left {
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  padding-left: 180px;
+}
+
+.st-grid-layout {
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 160px;
+  padding-left: 140px;
+}
+
+.st-center-badge {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.st-split-layout {
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 140px;
+  padding-left: 140px;
+}
+
+/* ── Typography ── */
+.st-kicker {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 24px 0;
+}
+
+.st-title {
+  font-family: var(--font-display-cn);
+  font-size: 140px;
+  font-weight: 900;
+  line-height: 1.05;
+  color: #ffffff;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.03em;
+}
+
+.st-accent {
+  color: var(--accent);
+}
+
+.st-heading {
+  font-family: var(--font-display-cn);
+  font-size: 96px;
+  font-weight: 800;
+  line-height: 1.12;
+  color: #ffffff;
+  margin: 0 0 24px 0;
+  letter-spacing: -0.02em;
+}
+
+.st-sub {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+.st-body {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 32px 0 0 0;
+  max-width: 1200px;
+}
+
+.st-tagline {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 40px 0 0 0;
+  font-style: italic;
+}
+
+/* ── Factor grid (Step 2) ── */
+.st-factor-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 32px 0 0 0;
+}
+
+.st-factor {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 36px;
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.st-factor-icon {
+  color: var(--accent);
+  font-size: 20px;
+}
+
+/* ── Badge block (Step 3) ── */
+.st-badge-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 96px;
+  background: rgba(20, 184, 166, 0.12);
+  border: 2px solid var(--accent);
+  margin: 32px 0;
+}
+
+.st-badge-label {
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.st-badge-sub {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ── Split cards (Step 4) ── */
+.st-split {
+  display: flex;
+  gap: 40px;
+  margin: 32px 0 0 0;
+}
+
+.st-split-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 36px 48px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  min-width: 360px;
+}
+
+.st-split-label {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.st-split-desc {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+/* ── Animations ── */
+.st-fade-up {
+  animation: stFadeUp 800ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+@keyframes stFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.st-scale-in {
+  animation: stScaleIn 600ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes stScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.st-delay-1 { animation-delay: 150ms; }
+.st-delay-2 { animation-delay: 300ms; }
+.st-delay-3 { animation-delay: 450ms; }
+.st-delay-4 { animation-delay: 600ms; }
+.st-delay-5 { animation-delay: 750ms; }

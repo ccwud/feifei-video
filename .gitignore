@@ -1,0 +1,13 @@
+node_modules/
+dist/
+_temp_screenshots/
+presentation/public/clips/
+presentation/public/images/
+.playwright-mcp/
+*.png
+*.jpg
+.DS_Store
+Thumbs.db
+.claude/
+*.mp4
+*.mov

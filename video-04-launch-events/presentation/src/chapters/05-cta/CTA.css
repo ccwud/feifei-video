@@ -1,0 +1,400 @@
+/* ─── CTA Chapter — Game Video 85% Layout ─── */
+.ct-stage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.ct-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.ct-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(12, 12, 12, 0.25) 0%,
+    rgba(12, 12, 12, 0.15) 50%,
+    rgba(12, 12, 12, 0.30) 100%
+  );
+  pointer-events: none;
+}
+
+.ct-step {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 20px 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ct-step-center {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ─── Badge ─── */
+.ct-badge {
+  display: inline-flex;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-display-cn);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  animation: ct-fade-in 0.3s ease-out both;
+  z-index: 3;
+  margin-bottom: 12px;
+}
+
+/* ─── Step 0: 前瞻直播 ─── */
+.ct-live-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.ct-live-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: ct-fade-in 0.4s ease-out 0.1s both;
+}
+
+.ct-live-tag {
+  display: inline-flex;
+  padding: 4px 14px;
+  border-radius: 4px;
+  background: #e53935;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  animation: ct-live-blink 1.2s ease-in-out infinite;
+}
+
+@keyframes ct-live-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+.ct-live-date {
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+  text-shadow: 0 0 60px var(--accent-glow);
+  animation: ct-scale-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.ct-live-date-sub {
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 600;
+  color: var(--text);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  animation: ct-fade-in 0.5s ease-out 0.3s both;
+}
+
+.ct-live-rewards {
+  display: flex;
+  gap: 20px;
+  animation: ct-fade-in 0.5s ease-out 0.4s both;
+}
+
+.ct-live-reward {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 28px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  min-width: 170px;
+}
+
+.ct-live-reward-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.ct-live-reward-1 { background: linear-gradient(135deg, #ff5722, #ff8a50); }
+.ct-live-reward-2 { background: linear-gradient(135deg, #7c4dff, #b388ff); }
+
+.ct-live-reward-text {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ct-live-cta {
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--accent);
+  text-shadow: 0 0 30px var(--accent-glow);
+  animation: ct-pulse-text 1.5s ease-in-out 0.6s both;
+}
+
+@keyframes ct-pulse-text {
+  0%   { opacity: 0; transform: scale(0.9); }
+  50%  { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* QR code area with overlay */
+.ct-qr-area {
+  display: flex;
+  gap: 24px;
+  animation: ct-fade-in 0.5s ease-out 0.7s both;
+}
+
+.ct-qr-wrap {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ct-qr-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  opacity: 0.45;
+  filter: grayscale(0.3);
+}
+
+.ct-qr-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+}
+
+.ct-qr-text {
+  font-family: var(--font-display-cn);
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.ct-qr-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-mute);
+  text-align: center;
+}
+
+/* ─── Step 1: 闪回 + 主播招募 ─── */
+.ct-flash-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.ct-flash-lead {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--text);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  animation: ct-fade-in 0.5s ease-out 0.1s both;
+}
+
+.ct-flash-lead-em {
+  color: var(--accent);
+}
+
+/* Activity number carousel */
+.ct-flash-carousel {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 600px;
+  animation: ct-fade-in 0.5s ease-out 0.2s both;
+}
+
+.ct-flash-num {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  opacity: 0;
+  animation: ct-num-pop 0.35s ease-out forwards;
+}
+
+.ct-flash-num-done {
+  background: rgba(255, 87, 34, 0.15);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.ct-flash-num-current {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 24px var(--accent-glow);
+  transform: scale(1.15);
+}
+
+@keyframes ct-num-pop {
+  0%   { opacity: 0; transform: scale(0.5); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.ct-flash-highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: ct-scale-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+}
+
+.ct-flash-hl-text {
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--accent);
+  text-shadow: 0 0 40px var(--accent-glow);
+}
+
+.ct-flash-hl-sub {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.ct-flash-cta {
+  display: inline-flex;
+  padding: 12px 32px;
+  border-radius: 999px;
+  background: rgba(255, 87, 34, 0.12);
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 700;
+  animation: ct-scale-in 0.5s ease-out 0.8s both;
+}
+
+/* ─── Step 2: 结尾 CTA ─── */
+.ct-final-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.ct-final-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  animation: ct-final-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+@keyframes ct-final-in {
+  0%   { opacity: 0; transform: scale(0.85) translateY(20px); filter: blur(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+
+.ct-final-date {
+  font-family: var(--font-display-cn);
+  font-size: 120px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+  text-shadow: 0 0 80px var(--accent-glow), 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.ct-final-label {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--text);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.ct-final-sub {
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--text-2);
+  animation: ct-fade-in 0.5s ease-out 0.4s both;
+}
+
+.ct-final-tags {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: ct-fade-in 0.5s ease-out 0.6s both;
+}
+
+.ct-final-tag {
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-2);
+}
+
+/* ─── Animations ─── */
+@keyframes ct-fade-in {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes ct-scale-in {
+  0%   { opacity: 0; transform: scale(0.75); }
+  100% { opacity: 1; transform: scale(1); }
+}

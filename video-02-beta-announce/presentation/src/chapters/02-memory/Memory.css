@@ -1,0 +1,188 @@
+/* ─── Chapter: Memory ─────────────────────────────────────── */
+/* bold-signal theme — light touch overlay so video shines     */
+/* prefix: me-                                                  */
+
+.me-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.me-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.me-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 12, 12, 0.18) 0%,
+    rgba(12, 12, 12, 0.08) 40%,
+    rgba(12, 12, 12, 0.35) 100%
+  );
+}
+
+.me-overlay--heavier {
+  background: linear-gradient(
+    180deg,
+    rgba(12, 12, 12, 0.22) 0%,
+    rgba(12, 12, 12, 0.12) 40%,
+    rgba(12, 12, 12, 0.40) 100%
+  );
+}
+
+.me-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 120px;
+}
+
+/* ─── step 0 ─── */
+.me-recall {
+  font-size: 34px;
+  color: var(--text-2);
+  font-weight: 500;
+  margin: 0 0 24px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+}
+
+.me-outcast {
+  font-size: 52px;
+  color: #ffffff;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+}
+
+.me-divider-box {
+  margin: 4px 0 16px 0;
+}
+
+.me-divider-inner {
+  display: block;
+  width: 80px;
+}
+
+.me-no-circle {
+  font-size: 64px;
+  color: #ffffff;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+}
+
+.me-alone {
+  font-size: 30px;
+  color: var(--text-mute);
+  font-weight: 500;
+  margin: 0;
+  font-family: var(--font-body);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* ─── step 0: grew apart ─── */
+.me-sigh {
+  font-size: 48px;
+  color: #ffffff;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+}
+
+.me-apart {
+  font-size: 38px;
+  color: var(--text-2);
+  font-weight: 500;
+  margin: 0 0 12px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+}
+
+.me-disconnect {
+  font-size: 42px;
+  color: var(--text-mute);
+  font-weight: 500;
+  margin: 0;
+  font-family: var(--font-body);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* ─── step 1 ─── */
+.me-tried {
+  font-size: 36px;
+  color: var(--text-2);
+  font-weight: 500;
+  margin: 0 0 20px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+}
+
+.me-pause {
+  height: 16px;
+}
+
+.me-reject {
+  font-size: 36px;
+  color: var(--text-2);
+  font-weight: 500;
+  margin: 0 0 12px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+}
+
+.me-reject-strong {
+  font-size: 56px;
+  color: #ffffff;
+  font-weight: 800;
+  margin: 0 0 16px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+}
+
+.me-long-pause {
+  height: 24px;
+}
+
+.me-disappear {
+  font-size: 34px;
+  color: var(--text-mute);
+  font-weight: 500;
+  margin: 0 0 24px 0;
+  font-family: var(--font-body);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+}
+
+/* ─── step 2: reflection ─── */
+.me-reflect {
+  font-size: 40px;
+  color: #ffffff;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+}
+
+.me-reflect-2 {
+  font-size: 34px;
+  color: var(--text-2);
+  font-weight: 500;
+  margin: 0;
+  font-family: var(--font-display-cn);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+}

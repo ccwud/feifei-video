@@ -1,0 +1,167 @@
+/* ─────────────────────────────────────────────────────────────────
+ * Memory chapter — kraft-paper theme
+ * ───────────────────────────────────────────────────────────────── */
+
+.mm-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  color: var(--text);
+}
+
+/* 全屏视频背景 */
+.mm-bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* 半透明遮罩 */
+.mm-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(42, 30, 19, 0.60) 0%,
+    rgba(42, 30, 19, 0.35) 50%,
+    rgba(42, 30, 19, 0.55) 100%
+  );
+  z-index: 1;
+}
+.mm-overlay--lighter {
+  background: linear-gradient(
+    160deg,
+    rgba(42, 30, 19, 0.50) 0%,
+    rgba(42, 30, 19, 0.30) 55%,
+    rgba(42, 30, 19, 0.50) 100%
+  );
+}
+
+/* 内容层 */
+.mm-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.mm-content--center {
+  align-items: center;
+}
+
+/* ── 章标 ── */
+.mm-chapter-label {
+  position: absolute;
+  top: 92px;
+  left: 130px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: fade-in var(--dur-base) var(--ease-quart) 100ms forwards;
+}
+.mm-chapter-num {
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.50);
+}
+.mm-chapter-dash {
+  width: 24px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.mm-chapter-name {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.50);
+}
+
+/* ── step 2: 帕里 + 达肯 ── */
+.mm-text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-left: 80px;
+}
+.mm-line-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mm-location-name {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0;
+  animation: fade-in var(--dur-base) var(--ease-quart) 100ms forwards;
+}
+.mm-location-desc {
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.30);
+}
+
+/* coda 收束语 */
+.mm-coda-wrap {
+  margin-top: 24px;
+}
+.mm-coda-wrap--bottom {
+  margin-top: 48px;
+  text-align: center;
+}
+.mm-coda {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.80);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  font-style: italic;
+}
+.mm-coda--accent {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 44px;
+  font-style: normal;
+}
+
+/* ── step 3: 通宵升级 · 一起任务 ── */
+.mm-memory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: flex-start;
+}
+.mm-memory-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.mm-memory-icon {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  animation: fade-in var(--dur-base) var(--ease-quart) 100ms forwards;
+}
+.mm-memory-text {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.30);
+}

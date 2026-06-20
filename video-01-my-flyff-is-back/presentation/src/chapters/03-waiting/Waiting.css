@@ -1,0 +1,142 @@
+/* ─────────────────────────────────────────────────────────────────
+ * Waiting chapter — kraft-paper theme
+ * ───────────────────────────────────────────────────────────────── */
+
+.wt-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  color: var(--text);
+}
+
+/* 全屏视频背景 */
+.wt-bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* 半透明遮罩 */
+.wt-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(42, 30, 19, 0.60) 0%,
+    rgba(42, 30, 19, 0.30) 50%,
+    rgba(42, 30, 19, 0.55) 100%
+  );
+  z-index: 1;
+}
+.wt-overlay--lighter {
+  background: linear-gradient(
+    160deg,
+    rgba(42, 30, 19, 0.50) 0%,
+    rgba(42, 30, 19, 0.25) 55%,
+    rgba(42, 30, 19, 0.45) 100%
+  );
+}
+
+/* 内容层 */
+.wt-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.wt-content--center {
+  align-items: center;
+  text-align: center;
+}
+
+/* ── 章标 ── */
+.wt-chapter-label {
+  position: absolute;
+  top: 92px;
+  left: 130px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: fade-in var(--dur-base) var(--ease-quart) 100ms forwards;
+}
+.wt-chapter-num {
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.50);
+}
+.wt-chapter-dash {
+  width: 24px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.wt-chapter-name {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.50);
+}
+
+/* ── step 4: 守望 ── */
+.wt-quote-block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-left: 80px;
+}
+.wt-quote-line {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.30);
+}
+.wt-quote-line--accent {
+  font-weight: 700;
+  font-style: italic;
+  color: var(--accent);
+  font-size: 52px;
+}
+
+/* ── step 5: 归来 ── */
+.wt-return-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.wt-logo {
+  width: 140px;
+  height: auto;
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: fade-in var(--dur-slow) var(--ease-quart) 200ms forwards;
+}
+.wt-return-hero {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+.wt-return-sub {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.80);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
+}
